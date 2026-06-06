@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Afzan Media — Article Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c0c0f;
+  --paper:#f8f7f4;
+  --cream:#f0ece3;
+  --gold:#b8952a;
+  --gold-light:#e8d48a;
+  --gold-pale:#faf6e8;
+  --grey-1:#f4f3f0;
+  --grey-2:#e8e6e0;
+  --grey-3:#c8c4bb;
+  --grey-4:#8a8680;
+  --grey-5:#5a5750;
+  --red:#c0392b;
+  --green:#27ae60;
+  --shadow-sm:0 2px 8px rgba(12,12,15,.06);
+  --shadow-md:0 8px 32px rgba(12,12,15,.1);
+  --shadow-lg:0 20px 60px rgba(12,12,15,.15);
+  --shadow-xl:0 32px 80px rgba(12,12,15,.2);
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-full:999px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;min-height:100vh}
+
+/* ══════════ SCROLLBAR ══════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--grey-2);border-radius:99px}
+
+/* ══════════ KEYFRAMES ══════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideRight{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.45)}60%{transform:scale(.92)}}
+@keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
+@keyframes ripple{0%{transform:scale(0);opacity:.5}100%{transform:scale(4);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes logoReveal{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0% 0 0)}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(184,149,42,.3)}50%{box-shadow:0 0 0 12px rgba(184,149,42,0)}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes particleFly{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-60px) scale(0);opacity:0}}
+
+/* ══════════ SPLASH ══════════ */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transition:opacity .9s var(--ease),visibility .9s;
+}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.splash-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,#1e1a0e 0%,#0c0c0f 100%);
+}
+.splash-ornament{
+  position:absolute;width:500px;height:500px;border-radius:50%;
+  border:1px solid rgba(184,149,42,.08);
+  animation:float 4s ease infinite;
+}
+.splash-ornament:nth-child(2){width:700px;height:700px;border-color:rgba(184,149,42,.05);animation-delay:.8s}
+.splash-ornament:nth-child(3){width:320px;height:320px;border-color:rgba(184,149,42,.12);animation-delay:.4s}
+.splash-content{position:relative;text-align:center}
+.splash-eyebrow{
+  font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.2rem;animation:fadeIn 1s ease .4s both;
+}
+.splash-logo-wrap{overflow:hidden;margin-bottom:.6rem}
+.splash-logo{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,5.5rem);
+  font-weight:700;color:var(--paper);letter-spacing:-.01em;line-height:1;
+  animation:logoReveal 1.2s var(--ease) .2s both;
+  display:inline-block;
+}
+.splash-logo em{color:var(--gold);font-style:normal}
+.splash-line{
+  height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:.8rem auto;width:0;animation:lineGrow 1s ease 1s both;
+}
+.splash-sub{
+  font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--grey-4);animation:fadeIn .8s ease 1.4s both;
+}
+.splash-loader{
+  margin-top:3rem;display:flex;gap:.5rem;animation:fadeIn .6s ease 1.8s both;
+}
+.splash-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  animation:float 1s ease infinite;
+}
+.splash-dot:nth-child(2){animation-delay:.15s}
+.splash-dot:nth-child(3){animation-delay:.3s}/* ══════════ AUTH SCREEN ══════════ */
+#auth-screen{
+  position:fixed;inset:0;z-index:8000;
+  display:flex;transition:opacity .6s var(--ease),visibility .6s;
+  background:var(--paper);
+}
+#auth-screen.out{opacity:0;visibility:hidden;pointer-events:none}
+.auth-left{
+  flex:1;background:var(--ink);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem;
+}
+@media(max-width:768px){.auth-left{display:none}}
+.auth-left-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 100% 80% at 30% 60%,#1a160a 0%,#0c0c0f 100%);
+}
+.auth-left-grid{
+  position:absolute;inset:0;opacity:.05;
+  background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.auth-left-content{position:relative;text-align:center;max-width:400px}
+.auth-brand{
+  font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;
+  color:var(--paper);line-height:1;margin-bottom:.5rem;
+}
+.auth-brand em{color:var(--gold);font-style:normal}
+.auth-brand-line{
+  width:60px;height:2px;background:var(--gold);margin:.8rem auto 1.2rem;
+}
+.auth-brand-desc{
+  color:var(--grey-4);font-size:.95rem;line-height:1.7;
+}
+.auth-features{margin-top:2.5rem;display:flex;flex-direction:column;gap:.8rem;text-align:left}
+.auth-feat{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.75rem 1rem;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+}
+.auth-feat-icon{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  background:rgba(184,149,42,.15);display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.auth-feat-text{font-size:.85rem;color:var(--grey-3)}
+.auth-feat-text strong{color:var(--paper);display:block;font-size:.9rem;margin-bottom:.1rem}
+
+.auth-right{
+  width:100%;max-width:500px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:2.5rem;
+  overflow-y:auto;
+}
+@media(max-width:768px){.auth-right{max-width:100%}}
+.auth-card{width:100%;max-width:400px;animation:scaleIn .5s var(--ease) .1s both}
+.auth-card-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;
+  text-align:center;margin-bottom:.3rem;
+}
+.auth-card-logo em{color:var(--gold);font-style:normal}
+.auth-card-sub{text-align:center;color:var(--grey-4);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
+
+/* Tab switcher */
+.tab-switcher{
+  display:flex;background:var(--grey-1);border-radius:var(--r-md);
+  padding:4px;margin-bottom:1.8rem;position:relative;
+}
+.tab-indicator{
+  position:absolute;top:4px;left:4px;
+  width:calc(50% - 4px);height:calc(100% - 8px);
+  background:var(--ink);border-radius:calc(var(--r-md) - 2px);
+  transition:transform .3s var(--bounce);
+}
+.tab-indicator.right{transform:translateX(100%)}
+.tab-btn{
+  flex:1;padding:.7rem;text-align:center;font-size:.88rem;font-weight:600;
+  cursor:pointer;border-radius:calc(var(--r-md) - 2px);z-index:1;
+  transition:color .3s var(--ease);color:var(--grey-4);user-select:none;
+}
+.tab-btn.active{color:var(--paper)}
+
+/* Input fields */
+.field-group{margin-bottom:1.1rem;position:relative}
+.field-label{
+  display:block;font-size:.75rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--grey-5);margin-bottom:.5rem;
+}
+.field-input{
+  width:100%;padding:.85rem 1rem .85rem 2.9rem;
+  border:1.5px solid var(--grey-2);border-radius:var(--r-md);
+  font-family:'Outfit',sans-serif;font-size:.95rem;
+  background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.field-input:focus{
+  border-color:var(--ink);
+  box-shadow:0 0 0 3px rgba(12,12,15,.06);
+}
+.field-icon{
+  position:absolute;left:.9rem;bottom:.88rem;
+  font-size:1rem;color:var(--grey-3);pointer-events:none;
+}
+.field-input.has-toggle{padding-right:2.8rem}
+.field-toggle{
+  position:absolute;right:.9rem;bottom:.88rem;cursor:pointer;
+  font-size:1rem;color:var(--grey-3);transition:color .2s;
+}
+.field-toggle:hover{color:var(--ink)}
+
+.btn-auth{
+  width:100%;padding:1rem;background:var(--ink);color:var(--paper);
+  border:none;border-radius:var(--r-md);font-family:'Outfit',sans-serif;
+  font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:.03em;
+  transition:transform .2s var(--bounce),box-shadow .2s var(--ease);
+  position:relative;overflow:hidden;margin-top:.4rem;
+}
+.btn-auth:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(12,12,15,.2)}
+.btn-auth:active{transform:translateY(0)}
+.btn-auth .ripple-el{
+  position:absolute;border-radius:50%;background:rgba(255,255,255,.2);
+  animation:ripple .6s ease;pointer-events:none;
+}
+.auth-divider{display:flex;align-items:center;gap:1rem;margin:1.2rem 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--grey-2)}
+.auth-divider span{font-size:.78rem;color:var(--grey-4);white-space:nowrap}
+.auth-switch{text-align:center;font-size:.88rem;color:var(--grey-5);margin-top:1.2rem}
+.auth-switch a{color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;border-bottom:1px solid currentColor}
+.auth-error{
+  display:none;background:#fdf0f0;border:1px solid #f5c6c6;
+  border-radius:var(--r-sm);padding:.65rem 1rem;
+  font-size:.85rem;color:var(--red);margin-bottom:1rem;
+}
+.auth-error.show{display:block;animation:fadeUp .3s ease}
+.strength-bar{height:3px;border-radius:99px;background:var(--grey-2);margin-top:.4rem;overflow:hidden}
+.strength-fill{height:100%;border-radius:99px;transition:width .3s,background .3s;width:0}
+
+/* ══════════ MAIN APP ══════════ */
+#app{display:none;min-height:100vh}
+#app.visible{display:block;animation:fadeIn .4s ease}/* ══════════ NAVBAR ══════════ */
+.navbar{
+  position:sticky;top:0;z-index:600;height:68px;
+  background:rgba(248,247,244,.88);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--grey-2);
+  display:flex;align-items:center;padding:0 1.5rem;gap:1rem;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+  letter-spacing:-.01em;cursor:pointer;flex-shrink:0;
+  transition:opacity .2s;
+}
+.nav-logo:hover{opacity:.75}
+.nav-logo em{color:var(--gold);font-style:normal}
+.nav-search-wrap{
+  flex:1;max-width:480px;position:relative;
+}
+.nav-search-wrap input{
+  width:100%;padding:.6rem 1rem .6rem 2.8rem;
+  background:var(--grey-1);border:1.5px solid transparent;
+  border-radius:var(--r-full);font-family:'Outfit',sans-serif;font-size:.9rem;
+  outline:none;transition:all .25s var(--ease);color:var(--ink);
+}
+.nav-search-wrap input:focus{
+  background:var(--paper);border-color:var(--grey-2);
+  box-shadow:var(--shadow-md);
+}
+.nav-search-icon{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.95rem;color:var(--grey-3)}
+.nav-search-wrap input:focus~.nav-search-clear{display:flex}
+.nav-search-clear{
+  position:absolute;right:.7rem;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;background:var(--grey-3);
+  color:var(--paper);font-size:.65rem;align-items:center;justify-content:center;
+  cursor:pointer;display:none;
+}
+.nav-right{display:flex;align-items:center;gap:.6rem;margin-left:auto}
+.nav-icon-btn{
+  width:40px;height:40px;border-radius:var(--r-full);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1.1rem;color:var(--grey-5);
+  transition:all .2s var(--ease);border:none;background:none;
+  position:relative;
+}
+.nav-icon-btn:hover{background:var(--grey-1);color:var(--ink)}
+.nav-badge{
+  position:absolute;top:4px;right:4px;width:16px;height:16px;
+  background:var(--red);border-radius:50%;border:2px solid var(--paper);
+  font-size:.6rem;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+}
+.write-btn{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.55rem 1.2rem;background:var(--ink);color:var(--paper);
+  border:none;border-radius:var(--r-full);font-family:'Outfit',sans-serif;
+  font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .25s var(--bounce);
+}
+.write-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.write-btn svg{width:14px;height:14px}
+.nav-avatar-btn{
+  width:38px;height:38px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;color:var(--paper);
+  background:var(--ink);border:2px solid var(--grey-2);
+  transition:all .2s var(--ease);position:relative;
+}
+.nav-avatar-btn:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,42,.15)}
+.avatar-ring{
+  position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid var(--gold);opacity:0;transition:opacity .2s;
+}
+.nav-avatar-btn:hover .avatar-ring{opacity:1}
+
+/* Dropdown */
+.nav-dropdown{
+  position:absolute;top:calc(100% + 10px);right:0;width:220px;
+  background:var(--paper);border:1px solid var(--grey-2);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  overflow:hidden;z-index:700;display:none;
+}
+.nav-dropdown.open{display:block;animation:scaleIn .2s var(--bounce)}
+.dd-header{
+  padding:1rem 1.1rem;background:var(--grey-1);
+  border-bottom:1px solid var(--grey-2);
+}
+.dd-name{font-weight:700;font-size:.95rem}
+.dd-handle{font-size:.78rem;color:var(--grey-4);margin-top:.1rem}
+.dd-item{
+  display:flex;align-items:center;gap:.75rem;padding:.75rem 1.1rem;
+  cursor:pointer;font-size:.9rem;font-weight:500;
+  transition:background .15s;color:var(--grey-5);
+}
+.dd-item:hover{background:var(--grey-1);color:var(--ink)}
+.dd-item .dd-icon{
+  width:30px;height:30px;border-radius:var(--r-sm);
+  background:var(--grey-1);display:flex;align-items:center;
+  justify-content:center;font-size:.9rem;flex-shrink:0;
+}
+.dd-item:hover .dd-icon{background:var(--grey-2)}
+.dd-sep{height:1px;background:var(--grey-2);margin:.3rem 0}
+.dd-item.danger{color:var(--red)}
+.dd-item.danger .dd-icon{background:#fdf0f0}
+
+/* ══════════ LAYOUT ══════════ */
+.app-layout{
+  display:grid;
+  grid-template-columns:260px 1fr 300px;
+  max-width:1240px;margin:0 auto;
+  padding:1.8rem 1rem;gap:1.8rem;
+}
+@media(max-width:1100px){.app-layout{grid-template-columns:220px 1fr}.right-sidebar{display:none}}
+@media(max-width:768px){.app-layout{grid-template-columns:1fr}.left-sidebar{display:none}}
+
+/* ══════════ LEFT SIDEBAR ══════════ */
+.left-sidebar{position:sticky;top:84px;height:fit-content}
+.user-mini-card{
+  display:flex;align-items:center;gap:.75rem;
+  padding:1rem;background:var(--paper);border:1px solid var(--grey-2);
+  border-radius:var(--r-lg);margin-bottom:1.2rem;
+  box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.user-mini-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.umc-avatar{
+  width:44px;height:44px;border-radius:50%;background:var(--ink);
+  color:var(--paper);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1rem;flex-shrink:0;
+}
+.umc-name{font-weight:700;font-size:.95rem}
+.umc-handle{font-size:.78rem;color:var(--grey-4)}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px}
+.sb-link{
+  display:flex;align-items:center;gap:.85rem;padding:.82rem 1rem;
+  border-radius:var(--r-md);cursor:pointer;font-weight:500;font-size:.92rem;
+  transition:all .2s var(--ease);color:var(--grey-5);position:relative;
+  overflow:hidden;
+}
+.sb-link::before{
+  content:'';position:absolute;inset:0;background:var(--ink);
+  border-radius:var(--r-md);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s var(--ease);z-index:0;
+}
+.sb-link:hover::before,.sb-link.active::before{transform:scaleX(1)}
+.sb-link:hover,.sb-link.active{color:var(--paper)}
+.sb-link-icon{
+  width:34px;height:34px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;background:var(--grey-1);flex-shrink:0;z-index:1;
+  transition:background .2s;
+}
+.sb-link:hover .sb-link-icon,.sb-link.active .sb-link-icon{background:rgba(255,255,255,.12)}
+.sb-link-text{z-index:1}
+.sb-link-badge{
+  margin-left:auto;z-index:1;background:var(--red);color:#fff;
+  font-size:.7rem;font-weight:700;padding:.1rem .4rem;
+  border-radius:var(--r-full);
+}
+.sb-divider{height:1px;background:var(--grey-2);margin:.6rem 0}
+.write-sidebar-btn{
+  width:100%;margin-top:1rem;padding:.9rem;
+  background:linear-gradient(135deg,var(--ink) 0%,#2a2a30 100%);
+  color:var(--paper);border:none;border-radius:var(--r-md);
+  font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;
+  cursor:pointer;transition:all .25s var(--bounce);
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+}
+.write-sidebar-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.sb-categories{margin-top:1.2rem}
+.sb-cat-title{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-3);padding:0 .5rem;margin-bottom:.5rem}
+.sb-cat{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem .85rem;border-radius:var(--r-sm);cursor:pointer;
+  font-size:.88rem;color:var(--grey-5);transition:all .18s;
+}
+.sb-cat:hover{background:var(--grey-1);color:var(--ink)}
+.sb-cat-count{font-size:.75rem;background:var(--grey-2);padding:.1rem .45rem;border-radius:var(--r-full)}
+
+/* ══════════ MAIN CONTENT ══════════ */
+.section{display:none;animation:fadeUp .35s var(--ease)}
+.section.active{display:block}
+
+/* Stories */
+.stories-row{
+  display:flex;gap:.9rem;overflow-x:auto;padding:.4rem 0 .8rem;
+  scrollbar-width:none;margin-bottom:1rem;
+}
+.stories-row::-webkit-scrollbar{display:none}
+.story-wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex-shrink:0;cursor:pointer}
+.story-ring{
+  width:62px;height:62px;border-radius:50%;padding:2.5px;
+  background:linear-gradient(135deg,var(--gold) 0%,#e8d48a 40%,var(--gold) 100%);
+  transition:transform .2s var(--bounce);
+}
+.story-ring:hover{transform:scale(1.08)}
+.story-ring.yours{background:var(--grey-2)}
+.story-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:var(--grey-1);border:2.5px solid var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;overflow:hidden;
+}
+.story-label{font-size:.7rem;color:var(--grey-5);font-weight:500;max-width:64px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Feed */
+.feed-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;
+}
+.feed-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700}
+.feed-filter{display:flex;gap:.4rem}
+.filter-pill{
+  padding:.4rem .9rem;border-radius:var(--r-full);font-size:.8rem;font-weight:600;
+  cursor:pointer;border:1.5px solid var(--grey-2);color:var(--grey-5);
+  transition:all .18s var(--ease);
+}
+.filter-pill:hover{border-color:var(--ink);color:var(--ink)}
+.filter-pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Article card */
+.article-card{
+  background:var(--paper);border:1px solid var(--grey-2);
+  border-radius:var(--r-xl);overflow:hidden;
+  transition:all .25s var(--ease);margin-bottom:1.2rem;
+  animation:fadeUp .4s var(--ease) both;
+}
+.article-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--grey-3)}
+.card-top{display:flex;align-items:center;gap:.8rem;padding:1.2rem 1.4rem .6rem}
+.c-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.95rem;color:var(--paper);cursor:pointer;
+  transition:transform .2s var(--bounce);
+}
+.c-avatar:hover{transform:scale(1.08)}
+.c-meta{flex:1;min-width:0}
+.c-author{font-weight:700;font-size:.95rem;cursor:pointer;transition:opacity .15s}
+.c-author:hover{opacity:.7}
+.c-sub{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--grey-4);margin-top:.1rem}
+.c-verified{color:var(--gold);font-size:.8rem}
+.c-dot{color:var(--grey-3)}
+.c-more-btn{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;font-size:1.2rem;color:var(--grey-4);
+  transition:all .18s;border:none;background:none;position:relative;
+}
+.c-more-btn:hover{background:var(--grey-1);color:var(--ink)}
+.c-dropdown{
+  position:absolute;top:calc(100% + 6px);right:0;width:180px;
+  background:var(--paper);border:1px solid var(--grey-2);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);
+  z-index:50;display:none;overflow:hidden;
+}
+.c-dropdown.open{display:block;animation:scaleIn .2s var(--bounce)}
+.c-dd-item{
+  display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;
+  cursor:pointer;font-size:.88rem;color:var(--grey-5);transition:background .15s;
+}
+.c-dd-item:hover{background:var(--grey-1);color:var(--ink)}
+.c-dd-item.danger{color:var(--red)}
+
+.card-cat{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.22rem .7rem;background:var(--gold-pale);
+  border:1px solid rgba(184,149,42,.2);border-radius:var(--r-full);
+  font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gold);margin:0 1.4rem .6rem;
+}
+.card-body{padding:0 1.4rem}
+.card-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.35rem;
+  font-weight:700;line-height:1.3;cursor:pointer;
+  transition:color .2s;margin-bottom:.5rem;
+}
+.card-title:hover{color:var(--grey-5)}
+.card-excerpt{
+  font-size:.9rem;color:var(--grey-5);line-height:1.65;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-image{
+  width:calc(100% - 2.8rem);margin:1rem 1.4rem;
+  border-radius:var(--r-lg);overflow:hidden;
+  aspect-ratio:16/8;cursor:pointer;
+}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.article-card:hover .card-image img{transform:scale(1.03)}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1.4rem .5rem}
+.c-tag{
+  padding:.2rem .65rem;border:1px solid var(--grey-2);border-radius:var(--r-full);
+  font-size:.75rem;color:var(--grey-5);cursor:pointer;transition:all .18s;
+}
+.c-tag:hover{border-color:var(--ink);color:var(--ink)}
+.card-footer{
+  display:flex;align-items:center;padding:.9rem 1rem .9rem 1.2rem;
+  border-top:1px solid var(--grey-1);gap:.2rem;
+}
+.act-btn{
+  display:flex;align-items:center;gap:.4rem;padding:.52rem .85rem;
+  border-radius:var(--r-full);cursor:pointer;font-size:.85rem;font-weight:600;
+  color:var(--grey-5);border:none;background:none;font-family:'Outfit',sans-serif;
+  transition:all .18s var(--ease);position:relative;overflow:hidden;
+}
+.act-btn:hover{background:var(--grey-1);color:var(--ink)}
+.act-btn.liked{color:var(--red)}
+.act-btn .a-icon{font-size:1.05rem;transition:transform .2s var(--bounce)}
+.act-btn:hover .a-icon{transform:scale(1.2)}
+.act-btn.liked .a-icon{animation:heartBeat .35s var(--bounce)}
+.act-sep{flex:1}
+.save-act{
+  width:36px;height:36px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;cursor:pointer;
+  color:var(--grey-4);font-size:1.1rem;transition:all .2s var(--bounce);
+  border:none;background:none;
+}
+.save-act:hover{color:var(--ink);transform:scale(1.15)}
+.save-act.saved{color:var(--gold)}
+.read-time{
+  font-size:.75rem;color:var(--grey-4);display:flex;align-items:center;gap:.3rem;
+  margin-left:auto;margin-right:.4rem;
+}/* ══════════ RIGHT SIDEBAR ══════════ */
+.right-sidebar{position:sticky;top:84px;height:fit-content;display:flex;flex-direction:column;gap:1.2rem}
+.widget{background:var(--paper);border:1px solid var(--grey-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.widget-head{
+  padding:1rem 1.2rem;border-bottom:1px solid var(--grey-1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.widget-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700}
+.widget-more{font-size:.78rem;color:var(--gold);cursor:pointer;font-weight:600}
+.widget-body{padding:.5rem}
+
+/* Trending */
+.trend-item{
+  display:flex;align-items:center;gap:.75rem;padding:.7rem .7rem;
+  border-radius:var(--r-md);cursor:pointer;transition:background .18s;
+}
+.trend-item:hover{background:var(--grey-1)}
+.trend-num{
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;
+  color:var(--grey-2);width:1.8rem;text-align:center;flex-shrink:0;line-height:1;
+}
+.trend-info{flex:1;min-width:0}
+.trend-cat{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.trend-name{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-count{font-size:.75rem;color:var(--grey-4)}
+.trend-arrow{color:var(--grey-3);font-size:.9rem}
+
+/* Suggested */
+.sugg-user{
+  display:flex;align-items:center;gap:.75rem;padding:.65rem .7rem;
+  border-radius:var(--r-md);transition:background .18s;
+}
+.sugg-user:hover{background:var(--grey-1)}
+.su-av{
+  width:40px;height:40px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:.88rem;color:var(--paper);flex-shrink:0;
+}
+.su-inf{flex:1;min-width:0}
+.su-name{font-weight:700;font-size:.88rem}
+.su-handle{font-size:.76rem;color:var(--grey-4)}
+.su-articles{font-size:.72rem;color:var(--grey-3)}
+.follow-btn{
+  padding:.32rem .85rem;border-radius:var(--r-full);font-size:.78rem;font-weight:700;
+  border:1.5px solid var(--ink);cursor:pointer;transition:all .2s var(--ease);
+  background:transparent;color:var(--ink);font-family:'Outfit',sans-serif;
+}
+.follow-btn:hover,.follow-btn.on{background:var(--ink);color:var(--paper)}
+
+/* ══════════ MODALS ══════════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(12,12,15,.5);
+  backdrop-filter:blur(6px);z-index:800;
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--paper);border-radius:var(--r-xl);
+  width:100%;max-width:660px;max-height:92vh;overflow-y:auto;
+  animation:scaleIn .3s var(--bounce);scrollbar-width:thin;
+}
+.modal-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.3rem 1.6rem;border-bottom:1px solid var(--grey-2);
+  position:sticky;top:0;background:var(--paper);z-index:2;
+}
+.modal-ht{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700}
+.modal-x{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;font-size:1.1rem;color:var(--grey-5);
+  transition:all .18s;border:none;background:none;
+}
+.modal-x:hover{background:var(--grey-1);color:var(--ink)}
+.modal-body{padding:1.6rem}
+
+/* Publish modal */
+.pub-top{display:flex;align-items:flex-start;gap:1rem}
+.pub-av{
+  width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;
+}
+.pub-fields{flex:1}
+.pub-title{
+  width:100%;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;
+  border:none;outline:none;background:transparent;resize:none;
+  border-bottom:1.5px solid var(--grey-2);padding-bottom:.6rem;margin-bottom:.7rem;
+  line-height:1.25;transition:border-color .2s;
+}
+.pub-title:focus{border-color:var(--ink)}
+.pub-title::placeholder{color:var(--grey-3)}
+.pub-body{
+  width:100%;font-family:'Outfit',sans-serif;font-size:.95rem;
+  border:none;outline:none;background:transparent;resize:none;
+  min-height:120px;line-height:1.7;color:var(--grey-5);
+}
+.pub-body::placeholder{color:var(--grey-3)}
+.pub-meta{display:flex;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}
+.pub-inp{
+  flex:1;min-width:140px;padding:.65rem .9rem;
+  border:1.5px solid var(--grey-2);border-radius:var(--r-md);
+  font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;
+  background:var(--paper);transition:border-color .2s;
+}
+.pub-inp:focus{border-color:var(--ink)}
+.img-drop{
+  border:2px dashed var(--grey-2);border-radius:var(--r-lg);
+  padding:1.8rem 1rem;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.img-drop:hover{border-color:var(--ink);background:var(--grey-1)}
+.img-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.img-drop-icon{font-size:2rem;color:var(--grey-3);margin-bottom:.4rem}
+.img-drop p{font-size:.85rem;color:var(--grey-4)}
+.img-preview{width:100%;border-radius:var(--r-md);display:none;margin-bottom:.8rem}
+.pub-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1rem;border-top:1px solid var(--grey-1);
+}
+.pub-tools{display:flex;gap:.2rem}
+.pub-tool{
+  width:36px;height:36px;border-radius:var(--r-sm);display:flex;
+  align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;
+  color:var(--grey-4);transition:all .18s;border:none;background:none;font-family:'Outfit',sans-serif;
+  font-weight:700;
+}
+.pub-tool:hover{background:var(--grey-1);color:var(--ink)}
+.pub-submit{
+  padding:.65rem 1.6rem;background:var(--ink);color:var(--paper);
+  border:none;border-radius:var(--r-full);font-family:'Outfit',sans-serif;
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all .2s var(--bounce);
+}
+.pub-submit:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+
+/* Article detail */
+.art-modal{max-width:740px}
+.art-cover{width:100%;max-height:360px;object-fit:cover;border-radius:var(--r-md);margin-bottom:1.4rem}
+.art-detail-cat{
+  display:inline-flex;align-items:center;padding:.25rem .8rem;
+  background:var(--gold-pale);border:1px solid rgba(184,149,42,.2);border-radius:var(--r-full);
+  font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.art-detail-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2rem);
+  font-weight:700;line-height:1.2;margin-bottom:1rem;
+}
+.art-detail-meta{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:.8rem 0;border-top:1px solid var(--grey-1);border-bottom:1px solid var(--grey-1);
+  margin-bottom:1.2rem;
+}
+.art-author-row{display:flex;align-items:center;gap:.6rem}
+.art-av{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:.85rem;color:var(--paper);
+}
+.art-author-name{font-weight:700;font-size:.92rem}
+.art-author-time{font-size:.76rem;color:var(--grey-4)}
+.art-actions-row{display:flex;gap:.4rem;margin-left:auto}
+.art-act{
+  display:flex;align-items:center;gap:.35rem;padding:.45rem .85rem;
+  border-radius:var(--r-full);border:1.5px solid var(--grey-2);
+  cursor:pointer;font-size:.82rem;font-weight:600;color:var(--grey-5);
+  transition:all .18s;background:none;font-family:'Outfit',sans-serif;
+}
+.art-act:hover{border-color:var(--ink);color:var(--ink)}
+.art-act.liked{border-color:var(--red);color:var(--red)}
+.art-body{
+  font-size:1rem;line-height:1.85;color:var(--grey-5);margin-bottom:1.5rem;
+}
+.art-body p{margin-bottom:1.1rem}
+.art-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--grey-1)}
+
+/* Comments */
+.cmt-section{}
+.cmt-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem}
+.cmt-input-row{display:flex;gap:.75rem;margin-bottom:1.2rem}
+.cmt-av{
+  width:38px;height:38px;border-radius:50%;background:var(--ink);
+  color:var(--paper);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.82rem;flex-shrink:0;
+}
+.cmt-inp-wrap{flex:1;position:relative}
+.cmt-inp{
+  width:100%;padding:.7rem 3.5rem .7rem 1rem;
+  border:1.5px solid var(--grey-2);border-radius:var(--r-full);
+  font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;
+  transition:border-color .2s;background:var(--paper);
+}
+.cmt-inp:focus{border-color:var(--ink)}
+.cmt-send{
+  position:absolute;right:.5rem;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;background:var(--ink);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:var(--paper);transition:all .2s var(--bounce);
+}
+.cmt-send:hover{transform:translateY(-50%) scale(1.1)}
+.cmt-item{display:flex;gap:.75rem;margin-bottom:1rem;animation:fadeUp .3s ease}
+.cmt-body{
+  flex:1;background:var(--grey-1);border-radius:0 var(--r-lg) var(--r-lg) var(--r-lg);
+  padding:.75rem 1rem;
+}
+.cmt-name{font-weight:700;font-size:.88rem}
+.cmt-text{font-size:.88rem;color:var(--grey-5);margin-top:.2rem;line-height:1.55}
+.cmt-foot{display:flex;align-items:center;gap:.8rem;margin-top:.35rem}
+.cmt-time{font-size:.74rem;color:var(--grey-4)}
+.cmt-like-btn{font-size:.74rem;color:var(--grey-4);cursor:pointer;transition:color .15s}
+.cmt-like-btn:hover{color:var(--red)}/* ══════════ PROFILE PAGE ══════════ */
+.profile-hero{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  margin-bottom:1.5rem;background:var(--ink);
+}
+.profile-cover{
+  width:100%;height:220px;object-fit:cover;display:block;
+  background:linear-gradient(135deg,#0c0c0f 0%,#1e1a0e 50%,#0c0c0f 100%);
+  position:relative;
+}
+.profile-cover-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(12,12,15,.6) 100%);
+}
+.profile-cover-grid{
+  position:absolute;inset:0;opacity:.06;
+  background-image:linear-gradient(rgba(184,149,42,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(184,149,42,.5) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.profile-info-row{
+  display:flex;align-items:flex-end;gap:1.2rem;
+  padding:0 1.6rem 1.4rem;margin-top:-50px;position:relative;
+  flex-wrap:wrap;
+}
+.profile-avatar-lg{
+  width:100px;height:100px;border-radius:50%;
+  border:4px solid var(--paper);box-shadow:var(--shadow-md);
+  background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;font-weight:700;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.profile-av-ring{
+  position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid var(--gold);opacity:0;transition:opacity .3s;
+}
+.profile-avatar-lg:hover .profile-av-ring{opacity:1}
+.profile-details{flex:1;padding-bottom:.2rem}
+.profile-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;
+  color:var(--paper);line-height:1;
+}
+.profile-handle{font-size:.88rem;color:rgba(255,255,255,.55);margin-top:.2rem}
+.profile-actions-row{margin-left:auto;display:flex;gap:.6rem;padding-bottom:.2rem}
+.edit-profile-btn{
+  padding:.55rem 1.3rem;border:1.5px solid rgba(255,255,255,.2);
+  border-radius:var(--r-full);background:transparent;color:var(--paper);
+  font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.edit-profile-btn:hover{background:rgba(255,255,255,.1)}
+.share-profile-btn{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;background:transparent;
+  color:var(--paper);cursor:pointer;font-size:1rem;transition:all .2s;
+}
+.share-profile-btn:hover{background:rgba(255,255,255,.1)}
+
+.profile-card{
+  background:var(--paper);border:1px solid var(--grey-2);border-radius:var(--r-xl);
+  margin-bottom:1.4rem;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.profile-card-body{padding:1.4rem 1.6rem}
+.profile-bio{font-size:.95rem;color:var(--grey-5);line-height:1.65;margin-bottom:1.1rem}
+.profile-stats-row{display:flex;gap:0;border-top:1px solid var(--grey-1)}
+.p-stat{
+  flex:1;padding:1rem .5rem;text-align:center;
+  border-right:1px solid var(--grey-1);cursor:pointer;
+  transition:background .18s;
+}
+.p-stat:last-child{border-right:none}
+.p-stat:hover{background:var(--grey-1)}
+.p-stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+  line-height:1;animation:countUp .5s ease both;
+}
+.p-stat-label{font-size:.72rem;color:var(--grey-4);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.profile-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.p-badge{
+  display:flex;align-items:center;gap:.35rem;padding:.3rem .7rem;
+  background:var(--grey-1);border-radius:var(--r-full);font-size:.78rem;
+  font-weight:600;color:var(--grey-5);
+}
+.profile-tabs-row{
+  display:flex;border-bottom:2px solid var(--grey-2);margin-bottom:1.4rem;gap:0;
+}
+.p-tab{
+  padding:.8rem 1.4rem;font-weight:600;font-size:.88rem;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .2s;color:var(--grey-4);
+}
+.p-tab:hover{color:var(--ink)}
+.p-tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.prof-articles-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;
+}
+.grid-art-card{
+  background:var(--paper);border:1px solid var(--grey-2);border-radius:var(--r-lg);
+  overflow:hidden;cursor:pointer;transition:all .22s var(--ease);
+}
+.grid-art-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.grid-art-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.grid-art-img-placeholder{
+  width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+}
+.grid-art-body{padding:1rem}
+.grid-art-cat{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);margin-bottom:.4rem}
+.grid-art-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+.grid-art-stats{display:flex;gap:.8rem;font-size:.78rem;color:var(--grey-4)}
+
+/* ══════════ EXPLORE PAGE ══════════ */
+.explore-hero{
+  background:var(--ink);border-radius:var(--r-xl);padding:2.5rem 2rem;
+  margin-bottom:1.5rem;position:relative;overflow:hidden;
+}
+.explore-hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 50%,#1a160a 0%,#0c0c0f 100%);
+}
+.explore-hero-grid{
+  position:absolute;inset:0;opacity:.05;
+  background-image:linear-gradient(rgba(184,149,42,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(184,149,42,.5) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.explore-hero-content{position:relative}
+.explore-hero-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:700;color:var(--paper);margin-bottom:.5rem;
+}
+.explore-hero-sub{color:var(--grey-4);font-size:.9rem;margin-bottom:1.2rem}
+.cat-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.cat-pill{
+  padding:.4rem 1rem;border-radius:var(--r-full);
+  border:1px solid rgba(255,255,255,.1);color:var(--grey-3);
+  font-size:.82rem;font-weight:600;cursor:pointer;transition:all .18s;background:transparent;
+}
+.cat-pill:hover,.cat-pill.active{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.explore-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;
+}
+
+/* ══════════ NOTIFICATIONS ══════════ */
+.notif-header{margin-bottom:1.2rem}
+.notif-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700}
+.notif-subtitle{font-size:.88rem;color:var(--grey-4);margin-top:.2rem}
+.notif-tabs{display:flex;gap:0;border-bottom:1px solid var(--grey-2);margin-bottom:1rem}
+.notif-tab{
+  padding:.7rem 1.2rem;font-size:.88rem;font-weight:600;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  color:var(--grey-4);transition:all .2s;
+}
+.notif-tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.notif-item{
+  display:flex;align-items:flex-start;gap:.85rem;
+  padding:1rem;border-radius:var(--r-lg);cursor:pointer;
+  transition:background .18s;margin-bottom:.3rem;
+}
+.notif-item:hover{background:var(--grey-1)}
+.notif-item.unread{background:var(--gold-pale)}
+.notif-item.unread:hover{background:rgba(184,149,42,.12)}
+.notif-av{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;color:var(--paper);position:relative;
+}
+.notif-type-badge{
+  position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;border:2px solid var(--paper);
+}
+.notif-content{flex:1}
+.notif-text{font-size:.9rem;line-height:1.4}
+.notif-text strong{font-weight:700}
+.notif-time{font-size:.76rem;color:var(--grey-4);margin-top:.25rem}
+.notif-unread-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.4rem;
+}
+
+/* ══════════ BOOKMARKS ══════════ */
+.bookmarks-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;
+}
+.bookmarks-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700}
+.bookmarks-count{
+  font-size:.82rem;color:var(--grey-4);background:var(--grey-1);
+  padding:.2rem .7rem;border-radius:var(--r-full);
+}/* ══════════ SHARE SHEET ══════════ */
+.share-sheet{
+  position:fixed;inset:0;z-index:900;background:rgba(12,12,15,.4);
+  display:none;align-items:flex-end;
+}
+.share-sheet.open{display:flex}
+.share-inner{
+  background:var(--paper);border-radius:var(--r-xl) var(--r-xl) 0 0;
+  width:100%;padding:1.4rem;max-width:520px;margin:0 auto;
+  animation:slideUp .3s var(--bounce);
+}
+.share-handle{
+  width:36px;height:4px;border-radius:99px;background:var(--grey-2);
+  margin:0 auto .8rem;
+}
+.share-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;margin-bottom:1.2rem}
+.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.2rem}
+.share-opt{
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  cursor:pointer;padding:.8rem .3rem;border-radius:var(--r-md);
+  transition:background .18s;
+}
+.share-opt:hover{background:var(--grey-1)}
+.share-opt-icon{
+  width:52px;height:52px;border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;background:var(--grey-1);
+}
+.share-opt span{font-size:.74rem;color:var(--grey-5);font-weight:500}
+.share-link-row{display:flex;gap:.6rem;margin-bottom:1rem}
+.share-url{
+  flex:1;padding:.7rem 1rem;border:1.5px solid var(--grey-2);border-radius:var(--r-md);
+  font-size:.82rem;color:var(--grey-5);font-family:'Outfit',sans-serif;outline:none;
+  background:var(--grey-1);
+}
+.copy-btn{
+  padding:.7rem 1.2rem;background:var(--ink);color:var(--paper);
+  border:none;border-radius:var(--r-md);font-family:'Outfit',sans-serif;
+  font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.copy-btn:hover{background:var(--grey-5)}
+.share-cancel{
+  width:100%;padding:.8rem;background:var(--grey-1);border:none;
+  border-radius:var(--r-md);font-family:'Outfit',sans-serif;font-size:.9rem;
+  font-weight:600;cursor:pointer;transition:all .2s;
+}
+.share-cancel:hover{background:var(--grey-2)}
+
+/* ══════════ TOAST ══════════ */
+.toast-wrap{
+  position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);
+  z-index:9999;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--ink);color:var(--paper);
+  padding:.7rem 1.3rem;border-radius:var(--r-full);
+  font-size:.88rem;font-weight:600;
+  box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(16px) scale(.95);
+  transition:all .3s var(--bounce);pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* ══════════ BOTTOM NAV ══════════ */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(248,247,244,.95);backdrop-filter:blur(20px);
+  border-top:1px solid var(--grey-2);
+  padding:.6rem 0 max(.6rem,env(safe-area-inset-bottom));
+  z-index:500;justify-content:space-around;
+}
+.bn-it{
+  display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  cursor:pointer;color:var(--grey-4);font-size:.68rem;font-weight:600;
+  padding:.3rem .7rem;border-radius:var(--r-md);transition:all .2s;
+}
+.bn-it.active{color:var(--ink)}
+.bn-it .bn-icon{font-size:1.3rem;transition:transform .2s var(--bounce)}
+.bn-it.active .bn-icon{transform:scale(1.1)}
+@media(max-width:768px){
+  .bottom-nav{display:flex}
+  body{padding-bottom:76px}
+}
+
+/* ══════════ EMPTY STATES ══════════ */
+.empty{
+  text-align:center;padding:4rem 2rem;
+  animation:fadeUp .5s ease;
+}
+.empty-icon{font-size:3.5rem;margin-bottom:1rem;opacity:.5}
+.empty-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;margin-bottom:.4rem}
+.empty-sub{font-size:.9rem;color:var(--grey-4)}
+.empty-cta{
+  margin-top:1.2rem;padding:.65rem 1.4rem;background:var(--ink);
+  color:var(--paper);border:none;border-radius:var(--r-full);
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .2s var(--bounce);display:inline-block;
+}
+.empty-cta:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+</style>
+</head>
+<body><!-- ══════════ SPLASH ══════════ -->
+<div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-ornament"></div>
+  <div class="splash-ornament"></div>
+  <div class="splash-ornament"></div>
+  <div class="splash-content">
+    <div class="splash-eyebrow">✦ Welcome to</div>
+    <div class="splash-logo-wrap">
+      <div class="splash-logo">Afzan<em>.</em>Media</div>
+    </div>
+    <div class="splash-line"></div>
+    <div class="splash-sub">Article Sharing Platform</div>
+    <div class="splash-loader">
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AUTH SCREEN ══════════ -->
+<div id="auth-screen">
+  <div class="auth-left">
+    <div class="auth-left-bg"></div>
+    <div class="auth-left-grid"></div>
+    <div class="auth-left-content">
+      <div class="auth-brand">Afzan<em>.</em>Media</div>
+      <div class="auth-brand-line"></div>
+      <div class="auth-brand-desc">A premium platform where writers share ideas, readers discover stories, and communities grow around great content.</div>
+      <div class="auth-features">
+        <div class="auth-feat">
+          <div class="auth-feat-icon">✏️</div>
+          <div class="auth-feat-text"><strong>Write & Publish</strong>Share your articles with the world instantly</div>
+        </div>
+        <div class="auth-feat">
+          <div class="auth-feat-icon">❤️</div>
+          <div class="auth-feat-text"><strong>Like & Comment</strong>Engage with content that inspires you</div>
+        </div>
+        <div class="auth-feat">
+          <div class="auth-feat-icon">🔖</div>
+          <div class="auth-feat-text"><strong>Save & Share</strong>Build your personal reading collection</div>
+        </div>
+        <div class="auth-feat">
+          <div class="auth-feat-icon">👥</div>
+          <div class="auth-feat-text"><strong>Follow Writers</strong>Stay updated with your favourite authors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-card-logo">Afzan<em>.</em>Media</div>
+      <div class="auth-card-sub">Article Sharing Platform</div>
+      <div class="tab-switcher">
+        <div class="tab-indicator" id="tab-ind"></div>
+        <div class="tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</div>
+        <div class="tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</div>
+      </div>
+      <div id="auth-error" class="auth-error"></div>
+
+      <!-- Sign In Form -->
+      <div id="form-signin">
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <span class="field-icon">✉️</span>
+          <input class="field-input" type="email" id="si-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')doSignIn()"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <span class="field-icon">🔒</span>
+          <input class="field-input has-toggle" type="password" id="si-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doSignIn()"/>
+          <span class="field-toggle" onclick="togglePwd('si-pass',this)">👁</span>
+        </div>
+        <button class="btn-auth" onclick="doSignIn(event)">Sign In →</button>
+        <div class="auth-divider"><span>or try demo account</span></div>
+        <button class="btn-auth" style="background:var(--grey-1);color:var(--ink);font-size:.88rem;" onclick="demoLogin()">⚡ Demo: demo@afzan.media / demo123</button>
+        <div class="auth-switch">No account? <a onclick="switchAuthTab('signup')">Create one free</a></div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="form-signup" style="display:none">
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <span class="field-icon">👤</span>
+          <input class="field-input" type="text" id="su-name" placeholder="Your full name"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Username</label>
+          <span class="field-icon">@</span>
+          <input class="field-input" type="text" id="su-user" placeholder="choose_username"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <span class="field-icon">✉️</span>
+          <input class="field-input" type="email" id="su-email" placeholder="you@example.com"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <span class="field-icon">🔒</span>
+          <input class="field-input has-toggle" type="password" id="su-pass" placeholder="Min 6 characters" oninput="checkStrength(this.value)"/>
+          <span class="field-toggle" onclick="togglePwd('su-pass',this)">👁</span>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        </div>
+        <button class="btn-auth" onclick="doSignUp(event)">Create Account →</button>
+        <div class="auth-switch">Already have an account? <a onclick="switchAuthTab('signin')">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div><!-- ══════════ MAIN APP ══════════ -->
+<div id="app">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showSec('home')">Afzan<em>.</em>Media</div>
+    <div class="nav-search-wrap">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" placeholder="Search articles, authors, topics…" oninput="doSearch(this.value)" id="nav-search-input"/>
+    </div>
+    <div class="nav-right">
+      <button class="write-btn" onclick="openPub()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Write
+      </button>
+      <button class="nav-icon-btn" onclick="showSec('notifications')" title="Notifications">
+        🔔<span class="nav-badge" id="nb" style="display:none">3</span>
+      </button>
+      <div style="position:relative">
+        <div class="nav-avatar-btn" id="nav-av" onclick="toggleDd()">
+          <span id="nav-av-init">U</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="nav-dropdown" id="nav-dd">
+          <div class="dd-header">
+            <div class="dd-name" id="dd-name">User</div>
+            <div class="dd-handle" id="dd-handle">@user</div>
+          </div>
+          <div class="dd-item" onclick="showSec('profile')"><div class="dd-icon">👤</div> My Profile</div>
+          <div class="dd-item" onclick="showSec('bookmarks')"><div class="dd-icon">🔖</div> Bookmarks</div>
+          <div class="dd-item" onclick="showSec('notifications')"><div class="dd-icon">🔔</div> Notifications</div>
+          <div class="dd-sep"></div>
+          <div class="dd-item danger" onclick="doLogout()"><div class="dd-icon">🚪</div> Log Out</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout -->
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+      <div class="user-mini-card" onclick="showSec('profile')">
+        <div class="umc-avatar" id="umc-av">U</div>
+        <div><div class="umc-name" id="umc-name">User</div><div class="umc-handle" id="umc-handle">@user</div></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sb-link active" id="snav-home" onclick="showSec('home')">
+          <div class="sb-link-icon">🏠</div><span class="sb-link-text">Home</span>
+        </div>
+        <div class="sb-link" id="snav-explore" onclick="showSec('explore')">
+          <div class="sb-link-icon">🔭</div><span class="sb-link-text">Explore</span>
+        </div>
+        <div class="sb-link" id="snav-notifications" onclick="showSec('notifications')">
+          <div class="sb-link-icon">🔔</div><span class="sb-link-text">Notifications</span>
+          <span class="sb-link-badge" id="snav-nb">3</span>
+        </div>
+        <div class="sb-link" id="snav-bookmarks" onclick="showSec('bookmarks')">
+          <div class="sb-link-icon">🔖</div><span class="sb-link-text">Bookmarks</span>
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-link" id="snav-profile" onclick="showSec('profile')">
+          <div class="sb-link-icon">👤</div><span class="sb-link-text">Profile</span>
+        </div>
+      </nav>
+      <button class="write-sidebar-btn" onclick="openPub()">✏️ &nbsp;Write an Article</button>
+      <div class="sb-categories" id="sb-cats"></div>
+    </aside>
+
+    <!-- Feed -->
+    <main>
+      <!-- HOME -->
+      <div class="section active" id="sec-home">
+        <div class="stories-row" id="stories-row"></div>
+        <div class="feed-header">
+          <div class="feed-title">✦ For You</div>
+          <div class="feed-filter">
+            <div class="filter-pill active" onclick="setFilter('all',this)">All</div>
+            <div class="filter-pill" onclick="setFilter('following',this)">Following</div>
+            <div class="filter-pill" onclick="setFilter('trending',this)">Trending</div>
+          </div>
+        </div>
+        <div id="main-feed"></div>
+      </div>
+
+      <!-- EXPLORE -->
+      <div class="section" id="sec-explore">
+        <div class="explore-hero">
+          <div class="explore-hero-bg"></div>
+          <div class="explore-hero-grid"></div>
+          <div class="explore-hero-content">
+            <div class="explore-hero-title">Discover Great Articles</div>
+            <div class="explore-hero-sub">Browse by category or search for topics you love</div>
+            <div class="cat-pills" id="explore-cats"></div>
+          </div>
+        </div>
+        <div class="explore-grid" id="explore-grid"></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="section" id="sec-notifications">
+        <div class="notif-header">
+          <div class="notif-title">Notifications</div>
+          <div class="notif-subtitle">Stay updated with your community</div>
+        </div>
+        <div class="notif-tabs">
+          <div class="notif-tab active" onclick="notifTab('all',this)">All</div>
+          <div class="notif-tab" onclick="notifTab('mentions',this)">Mentions</div>
+          <div class="notif-tab" onclick="notifTab('likes',this)">Likes</div>
+        </div>
+        <div id="notif-list"></div>
+      </div>
+
+      <!-- BOOKMARKS -->
+      <div class="section" id="sec-bookmarks">
+        <div class="bookmarks-header">
+          <div class="bookmarks-title">🔖 Saved Articles</div>
+          <div class="bookmarks-count" id="bm-count">0 saved</div>
+        </div>
+        <div id="bookmarks-feed"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="section" id="sec-profile">
+        <div class="profile-hero">
+          <div class="profile-cover profile-cover-overlay profile-cover-grid" id="prof-cover"
+            style="background:linear-gradient(135deg,#0c0c0f 0%,#1e1a0e 60%,#0c0c0f 100%);height:200px;position:relative;">
+            <div class="profile-cover-overlay" style="position:absolute;inset:0;"></div>
+            <div class="profile-cover-grid" style="position:absolute;inset:0;"></div>
+          </div>
+          <div class="profile-info-row">
+            <div class="profile-avatar-lg" id="prof-av-lg">
+              <div class="profile-av-ring"></div>
+              <span id="prof-av-init">U</span>
+            </div>
+            <div class="profile-details">
+              <div class="profile-name" id="prof-name">User Name</div>
+              <div class="profile-handle" id="prof-handle">@username</div>
+            </div>
+            <div class="profile-actions-row">
+              <button class="edit-profile-btn" onclick="editProfile()">Edit Profile</button>
+              <button class="share-profile-btn" onclick="openShare(null)" title="Share profile">↗️</button>
+            </div>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="profile-card-body">
+            <div class="profile-bio" id="prof-bio">No bio yet. Click Edit Profile to add one.</div>
+            <div class="profile-badges" id="prof-badges">
+              <div class="p-badge">✍️ Writer</div>
+              <div class="p-badge">📖 Reader</div>
+            </div>
+          </div>
+          <div class="profile-stats-row">
+            <div class="p-stat"><div class="p-stat-num" id="ps-articles">0</div><div class="p-stat-label">Articles</div></div>
+            <div class="p-stat"><div class="p-stat-num" id="ps-likes">0</div><div class="p-stat-label">Likes</div></div>
+            <div class="p-stat"><div class="p-stat-num" id="ps-followers">142</div><div class="p-stat-label">Followers</div></div>
+            <div class="p-stat"><div class="p-stat-num" id="ps-following">38</div><div class="p-stat-label">Following</div></div>
+          </div>
+        </div>
+        <div class="profile-tabs-row">
+          <div class="p-tab active" onclick="profTab('articles',this)">Articles</div>
+          <div class="p-tab" onclick="profTab('liked',this)">Liked</div>
+          <div class="p-tab" onclick="profTab('saved',this)">Saved</div>
+        </div>
+        <div class="prof-articles-grid" id="prof-grid"></div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="widget">
+        <div class="widget-head">
+          <div class="widget-title">📈 Trending</div>
+          <div class="widget-more" onclick="showSec('explore')">See all</div>
+        </div>
+        <div class="widget-body" id="trending-list"></div>
+      </div>
+      <div class="widget">
+        <div class="widget-head">
+          <div class="widget-title">👥 Suggested</div>
+          <div class="widget-more">Discover</div>
+        </div>
+        <div class="widget-body" id="sugg-list"></div>
+      </div>
+      <div class="widget" style="background:var(--ink);border-color:var(--ink)">
+        <div style="padding:1.2rem;text-align:center">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--paper);margin-bottom:.4rem">Start Writing Today</div>
+          <div style="font-size:.82rem;color:var(--grey-4);margin-bottom:1rem">Share your story with thousands of readers</div>
+          <button class="write-sidebar-btn" onclick="openPub()" style="margin-top:0;background:var(--gold);color:var(--ink)">✏️ Write Now</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bn-it active" onclick="showSec('home');bnActive(this)"><div class="bn-icon">🏠</div>Home</div>
+    <div class="bn-it" onclick="showSec('explore');bnActive(this)"><div class="bn-icon">🔭</div>Explore</div>
+    <div class="bn-it" onclick="openPub()"><div class="bn-icon">✏️</div>Write</div>
+    <div class="bn-it" onclick="showSec('bookmarks');bnActive(this)"><div class="bn-icon">🔖</div>Saved</div>
+    <div class="bn-it" onclick="showSec('profile');bnActive(this)"><div class="bn-icon">👤</div>Profile</div>
+  </nav>
+</div>
+
+<!-- ══════════ PUBLISH MODAL ══════════ -->
+<div class="overlay" id="pub-overlay">
+  <div class="modal" style="max-width:660px">
+    <div class="modal-hd">
+      <div class="modal-ht">✦ Write an Article</div>
+      <button class="modal-x" onclick="closePub()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pub-top">
+        <div class="pub-av" id="pub-av">U</div>
+        <div class="pub-fields">
+          <textarea class="pub-title" id="pub-title-inp" placeholder="Your article title…" rows="1" oninput="autoH(this)"></textarea>
+          <textarea class="pub-body" id="pub-body-inp" placeholder="Write your story here. Share ideas, insights, experiences…" rows="6" oninput="autoH(this)"></textarea>
+        </div>
+      </div>
+      <div class="pub-meta">
+        <input class="pub-inp" id="pub-cat" placeholder="Category (e.g. Technology)"/>
+        <input class="pub-inp" id="pub-tags" placeholder="Tags (comma separated)"/>
+      </div>
+      <div class="img-drop" id="img-drop-area">
+        <input type="file" accept="image/*" onchange="handleImg(event)"/>
+        <div class="img-drop-icon">🖼️</div>
+        <p>Click or drag to add a cover image</p>
+        <p style="font-size:.75rem;color:var(--grey-3);margin-top:.2rem">PNG, JPG up to 10MB</p>
+      </div>
+      <img class="img-preview" id="img-prev" alt="Preview"/>
+      <div class="pub-bar">
+        <div class="pub-tools">
+          <button class="pub-tool" title="Image" onclick="document.querySelector('#img-drop-area input').click()">🖼️</button>
+          <button class="pub-tool" title="Bold" style="font-weight:900">B</button>
+          <button class="pub-tool" title="Italic" style="font-style:italic">I</button>
+          <button class="pub-tool" title="Link">🔗</button>
+          <button class="pub-tool" title="Quote">❝</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:.7rem">
+          <span id="pub-char-count" style="font-size:.78rem;color:var(--grey-4)">0 words</span>
+          <button class="pub-submit" onclick="doPublish()">Publish Article →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- ══════════ ARTICLE DETAIL MODAL ══════════ -->
+<div class="overlay" id="art-overlay">
+  <div class="modal art-modal" style="max-width:740px">
+    <div class="modal-hd">
+      <div class="modal-ht">Article</div>
+      <button class="modal-x" onclick="closeArt()">✕</button>
+    </div>
+    <div class="modal-body" id="art-body"></div>
+  </div>
+</div>
+
+<!-- ══════════ SHARE SHEET ══════════ -->
+<div class="share-sheet" id="share-sheet" onclick="ssCk(event)">
+  <div class="share-inner">
+    <div class="share-handle"></div>
+    <div class="share-title">Share this Article</div>
+    <div class="share-grid">
+      <div class="share-opt" onclick="shareVia('copy')"><div class="share-opt-icon">🔗</div><span>Copy Link</span></div>
+      <div class="share-opt" onclick="shareVia('whatsapp')"><div class="share-opt-icon">💬</div><span>WhatsApp</span></div>
+      <div class="share-opt" onclick="shareVia('twitter')"><div class="share-opt-icon">🐦</div><span>Twitter</span></div>
+      <div class="share-opt" onclick="shareVia('facebook')"><div class="share-opt-icon">👥</div><span>Facebook</span></div>
+    </div>
+    <div class="share-link-row">
+      <input class="share-url" id="share-url-inp" readonly/>
+      <button class="copy-btn" onclick="shareVia('copy')">Copy</button>
+    </div>
+    <button class="share-cancel" onclick="closeShare()">Cancel</button>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<script>
+// ═══════════ STATE ═══════════
+let me = null, articles = [], currentArtId = null, uploadedImg = null, feedFilter = 'all';
+
+const PALETTE = ['#1a1a2e','#16213e','#0f3460','#533483','#2d4a22','#4a2d1a'];
+
+const seedData = [
+  {id:'s1',title:'The Art of Deep Work in a Distracted World',excerpt:'In an era of constant notifications, the ability to focus deeply has become both rare and extraordinarily valuable. Here is how to reclaim it.',content:'In his seminal book, Cal Newport argues that the ability to perform deep work — focusing without distraction on a cognitively demanding task — is becoming increasingly rare and simultaneously increasingly valuable in our economy.\n\nThe logic is simple but profound. As our world becomes more connected and communication channels multiply, the ability to concentrate deeply is being eroded. The very tools that promise productivity — Slack, email, social media — fragment our attention into shallow pools.\n\nYet the great creative and intellectual work of our time requires deep focus. Writing a novel, designing a product, solving a complex engineering problem — none of these emerge from scattered 15-minute windows between notifications.\n\nThe solution Newport proposes is radical in its simplicity: schedule deep work blocks, protect them fiercely, and treat shallow tasks as the necessary overhead they are rather than the main event.\n\nPractically, this means: choosing your philosophy (monastic, bimodal, rhythmic, or journalistic), creating rituals that signal to your brain that it is time to focus, and ruthlessly evaluating every commitment against the question — does this serve the work that matters most?',author:'Zara Hussain',avatar:'ZH',authorEmail:'seed@seed.com',category:'Productivity',tags:['Focus','DeepWork','Career'],image:'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80',time:'3 hours ago',likes:412,liked:false,saved:false,comments:[{id:'c1',author:'Farhan Ali',avatar:'FA',text:'This changed how I structure my mornings. No phone for the first 2 hours.',time:'2h ago'},{id:'c2',author:'Nadia R.',avatar:'NR',text:'Newport\'s framework is genuinely life-changing once you commit to it.',time:'1h ago'}]},
+  {id:'s2',title:'Pakistan\'s Youth Are Rewriting the Rules of Entrepreneurship',excerpt:'With a median age of just 22 and a wave of diaspora talent returning home, Pakistan\'s startup ecosystem is having its defining moment.',content:'Something remarkable is happening in the startup corridors of Karachi, Lahore, and Islamabad. A new generation of founders — many educated abroad but choosing to build at home — is creating companies that are genuinely world-class.\n\nThe numbers tell part of the story. Pakistani startups raised record funding in recent years, with sectors like fintech, agritech, logistics, and healthtech leading the charge. But the numbers do not capture the energy — the sheer audacity — of a generation that refuses to accept that world-class technology companies can only be built in Silicon Valley.\n\nWhat makes this moment different from previous waves of optimism? Several structural shifts have converged. Smartphone penetration has reached critical mass. The country\'s young population — the youngest median age in South Asia — is digitally native. And crucially, the diaspora is coming back, bringing with them networks, capital, and the experience of having built in more mature ecosystems.\n\nChallenges remain: regulatory uncertainty, foreign exchange constraints, and infrastructure gaps can make building here uniquely difficult. But the founders we speak to wear these challenges as a badge of honor. They are not building despite Pakistan — they are building for it.',author:'Ahmed Qureshi',avatar:'AQ',authorEmail:'seed@seed.com',category:'Business',tags:['Startups','Pakistan','Tech'],image:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',time:'6 hours ago',likes:287,liked:false,saved:false,comments:[{id:'c3',author:'Sana M.',avatar:'SM',text:'Proud to be part of this generation. The energy right now is unreal.',time:'4h ago'}]},
+  {id:'s3',title:'Why Silence Might Be the Most Underrated Creative Tool',excerpt:'Great artists, writers, and thinkers have long known something neuroscience is only now confirming: silence is not the absence of thought. It is where thought is born.',content:'There is a reason writers go to cabins in the woods. Why composers isolate themselves for months. Why the greatest thinkers in history prized solitude not as an absence but as a presence — a creative medium in itself.\n\nNeuroscience has begun to catch up with this ancient wisdom. When the brain is quiet — free from external stimulation and the demands of responding to the world — it does not go idle. The default mode network activates. This is the brain\'s intrinsic activity: memory consolidation, future simulation, self-referential thought, creative association.\n\nIn other words, the mind is most generative when the mouth is closed, the phone is off, and the calendar is empty.\n\nBut we live in a world that treats silence as a problem to be filled. Every waiting room has a screen. Every commute has a podcast. Every meal has a soundtrack. We have collectively forgotten how to be alone with our thoughts.\n\nThe writer Annie Dillard spent winters in a converted toolshed with no heat, writing through the cold. The philosopher Schopenhauer walked in silence for two hours every morning before picking up his pen. These were not acts of deprivation. They were acts of cultivation.',author:'Nadia Rahman',avatar:'NR',authorEmail:'seed@seed.com',category:'Creativity',tags:['Creativity','Mindfulness','Writing'],image:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',time:'1 day ago',likes:543,liked:false,saved:false,comments:[]}
+];
+
+const peopleData = [
+  {name:'Nadia Rahman',handle:'nadia_r',initial:'NR',articles:28,color:'#1a1a2e'},
+  {name:'Ahmed Qureshi',handle:'ahmedq',initial:'AQ',articles:15,color:'#0f3460'},
+  {name:'Zara Hussain',handle:'zarah_h',initial:'ZH',articles:41,color:'#533483'},
+  {name:'Farhan Ali',handle:'farhan_a',initial:'FA',articles:9,color:'#2d4a22'},
+];
+
+const notifData = [
+  {av:'NR',color:'#1a1a2e',type:'❤️',typeBg:'#fdf0f0',text:'<strong>Nadia Rahman</strong> liked your article <em>"The Future of Content"</em>',time:'2 minutes ago',unread:true},
+  {av:'AQ',color:'#0f3460',type:'💬',typeBg:'#e8f4fd',text:'<strong>Ahmed Qureshi</strong> commented on your article',time:'15 minutes ago',unread:true},
+  {av:'ZH',color:'#533483',type:'👤',typeBg:'#f0eaff',text:'<strong>Zara Hussain</strong> started following you',time:'1 hour ago',unread:true},
+  {av:'FA',color:'#2d4a22',type:'🔁',typeBg:'#e8f5e8',text:'<strong>Farhan Ali</strong> shared your article with 40 people',time:'3 hours ago',unread:false},
+  {av:'SM',color:'#4a2d1a',type:'❤️',typeBg:'#fdf0f0',text:'<strong>Sana Malik</strong> liked your comment',time:'5 hours ago',unread:false},
+];
+
+// ═══════════ INIT ═══════════
+window.onload = () => {
+  const saved = localStorage.getItem('am_articles');
+  articles = saved ? JSON.parse(saved) : [...seedData];
+  const su = localStorage.getItem('am_user');
+  if (su) {
+    me = JSON.parse(su);
+    hideSplash();
+    bootApp();
+  } else {
+    setTimeout(() => document.getElementById('splash').classList.add('out'), 2600);
+  }
+};
+
+function bootApp() {
+  document.getElementById('app').classList.add('visible');
+  const init = me.name[0].toUpperCase();
+  document.getElementById('nav-av-init').textContent = init;
+  document.getElementById('pub-av').textContent = init;
+  document.getElementById('umc-av').textContent = init;
+  document.getElementById('umc-name').textContent = me.name;
+  document.getElementById('umc-handle').textContent = '@' + (me.handle||'user');
+  document.getElementById('dd-name').textContent = me.name;
+  document.getElementById('dd-handle').textContent = '@' + (me.handle||'user');
+  renderFeed();
+  renderStories();
+  renderTrending();
+  renderSuggested();
+  renderCategories();
+  renderExplore();
+  renderNotifs();
+  syncProfile();
+}
+
+function hideSplash() {
+  document.getElementById('splash').classList.add('out');
+  document.getElementById('auth-screen').classList.add('out');
+}
+
+// ═══════════ AUTH ═══════════
+function switchAuthTab(tab) {
+  const isSignin = tab === 'signin';
+  document.getElementById('tab-signin').classList.toggle('active', isSignin);
+  document.getElementById('tab-signup').classList.toggle('active', !isSignin);
+  document.getElementById('tab-ind').classList.toggle('right', !isSignin);
+  document.getElementById('form-signin').style.display = isSignin ? '' : 'none';
+  document.getElementById('form-signup').style.display = isSignin ? 'none' : '';
+  document.getElementById('auth-error').classList.remove('show');
+}
+function showErr(msg) {
+  const el = document.getElementById('auth-error');
+  el.textContent = msg; el.classList.add('show');
+}
+function togglePwd(id, icon) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; icon.textContent = '🙈'; }
+  else { inp.type = 'password'; icon.textContent = '👁'; }
+}
+function checkStrength(val) {
+  const fill = document.getElementById('strength-fill');
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const pct = (score / 5) * 100;
+  const color = pct < 40 ? '#c0392b' : pct < 70 ? '#e67e22' : '#27ae60';
+  fill.style.width = pct + '%';
+  fill.style.background = color;
+}
+function demoLogin() {
+  document.getElementById('si-email').value = 'demo@afzan.media';
+  document.getElementById('si-pass').value = 'demo123';
+  doSignIn();
+}
+function doSignIn(e) {
+  if (e) rippleEffect(e);
+  const email = document.getElementById('si-email').value.trim();
+  const pass = document.getElementById('si-pass').value.trim();
+  if (!email || !pass) { showErr('Please fill in all fields.'); return; }
+  if (email === 'demo@afzan.media' && pass === 'demo123') {
+    me = { name:'Demo User', handle:'demouser', email, bio:'Exploring great articles on Afzan Media ✦' };
+  } else {
+    const users = JSON.parse(localStorage.getItem('am_users') || '[]');
+    const u = users.find(x => x.email === email && x.password === pass);
+    if (!u) { showErr('Invalid email or password.'); return; }
+    me = u;
+  }
+  localStorage.setItem('am_user', JSON.stringify(me));
+  hideSplash();
+  bootApp();
+}
+function doSignUp(e) {
+  if (e) rippleEffect(e);
+  const name = document.getElementById('su-name').value.trim();
+  const handle = document.getElementById('su-user').value.trim();
+  const email = document.getElementById('su-email').value.trim();
+  const pass = document.getElementById('su-pass').value.trim();
+  if (!name || !handle || !email || !pass) { showErr('Please fill in all fields.'); return; }
+  if (pass.length < 6) { showErr('Password must be at least 6 characters.'); return; }
+  const users = JSON.parse(localStorage.getItem('am_users') || '[]');
+  if (users.find(u => u.email === email)) { showErr('An account with this email already exists.'); return; }
+  me = { name, handle: handle.replace('@',''), email, password: pass, bio: `Hi, I'm ${name}! 👋` };
+  users.push(me);
+  localStorage.setItem('am_users', JSON.stringify(users));
+  localStorage.setItem('am_user', JSON.stringify(me));
+  hideSplash();
+  bootApp();
+  toast(`Welcome to Afzan Media, ${name}! ✦`);
+}
+function doLogout() {
+  localStorage.removeItem('am_user');
+  location.reload();
+}
+function rippleEffect(e) {
+  const btn = e.currentTarget;
+  const r = document.createElement('span');
+  r.classList.add('ripple-el');
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size/2}px;top:${e.clientY - rect.top - size/2}px`;
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 700);
+}
+
+// ═══════════ RENDER FEED ═══════════
+function renderFeed(filter) {
+  const feed = document.getElementById('main-feed');
+  let list = [...articles].reverse();
+  if (filter) list = list.filter(a =>
+    a.title.toLowerCase().includes(filter) ||
+    a.author.toLowerCase().includes(filter) ||
+    (a.category||'').toLowerCase().includes(filter) ||
+    (a.tags||[]).some(t => t.toLowerCase().includes(filter))
+  );
+  if (feedFilter === 'trending') list.sort((a,b) => b.likes - a.likes);
+  if (!list.length) {
+    feed.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">No results found</div><div class="empty-sub">Try a different search term</div></div>`;
+    return;
+  }
+  feed.innerHTML = list.map((a,i) => cardHTML(a,i)).join('');
+}
+
+function cardHTML(a, i=0) {
+  const delay = Math.min(i * 0.07, 0.45);
+  const color = PALETTE[a.author.charCodeAt(0) % PALETTE.length];
+  const words = a.content.split(' ').length;
+  const readMin = Math.max(1, Math.round(words / 200));
+  return `
+<div class="article-card" style="animation-delay:${delay}s" id="card-${a.id}">
+  <div class="card-top">
+    <div class="c-avatar" style="background:${color}" onclick="openArt('${a.id}')">${a.avatar||a.author[0]}</div>
+    <div class="c-meta">
+      <div class="c-author" onclick="openArt('${a.id}')">${a.author}</div>
+      <div class="c-sub">
+        <span>${a.time}</span>
+        ${a.authorEmail === 'seed@seed.com' ? `<span class="c-verified" title="Verified">✦</span>` : ''}
+      </div>
+    </div>
+    <div class="c-more-btn" onclick="toggleCardMenu('${a.id}')">⋯
+      <div class="c-dropdown" id="cdrop-${a.id}">
+        <div class="c-dd-item" onclick="saveArt('${a.id}')">🔖 ${a.saved ? 'Remove Bookmark' : 'Save Article'}</div>
+        <div class="c-dd-item" onclick="openShare('${a.id}')">↗️ Share</div>
+        ${a.authorEmail === me?.email ? `<div class="c-dd-item danger" onclick="delArt('${a.id}')">🗑️ Delete</div>` : ''}
+      </div>
+    </div>
+  </div>
+  <div class="card-cat">📂 ${a.category||'General'}</div>
+  <div class="card-body">
+    <div class="card-title" onclick="openArt('${a.id}')">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt || a.content.substring(0,200)+'…'}</div>
+  </div>
+  ${a.image ? `<div class="card-image" onclick="openArt('${a.id}')"><img src="${a.image}" alt="${a.title}" loading="lazy"/></div>` : ''}
+  ${a.tags?.length ? `<div class="card-tags">${a.tags.map(t=>`<div class="c-tag">#${t}</div>`).join('')}</div>` : ''}
+  <div class="card-footer">
+    <button class="act-btn ${a.liked?'liked':''}" onclick="likeArt('${a.id}')">
+      <span class="a-icon">${a.liked ? '❤️' : '🤍'}</span> ${a.likes}
+    </button>
+    <button class="act-btn" onclick="openArt('${a.id}')">
+      <span class="a-icon">💬</span> ${a.comments.length}
+    </button>
+    <button class="act-btn" onclick="openShare('${a.id}')">
+      <span class="a-icon">↗️</span> Share
+    </button>
+    <div class="read-time">⏱ ${readMin} min read</div>
+    <button class="save-act ${a.saved?'saved':''}" onclick="saveArt('${a.id}')" title="${a.saved?'Unsave':'Save'}">
+      ${a.saved ? '🔖' : '🏷️'}
+    </button>
+  </div>
+</div>`;
+}// ═══════════ STORIES ═══════════
+function renderStories() {
+  const row = document.getElementById('stories-row');
+  const sData = [
+    {name:'Your Story',yours:true},
+    {name:'Nadia R.',color:PALETTE[0]},
+    {name:'Ahmed Q.',color:PALETTE[1]},
+    {name:'Zara H.',color:PALETTE[2]},
+    {name:'Farhan A.',color:PALETTE[3]},
+    {name:'Sana M.',color:PALETTE[4]},
+    {name:'Omar T.',color:PALETTE[5]},
+  ];
+  row.innerHTML = sData.map(s => `
+    <div class="story-wrap" onclick="toast(${s.yours ? "'Add your story — coming soon! 📸'" : `'${s.name}\\'s story'`})">
+      <div class="story-ring ${s.yours?'yours':''}">
+        <div class="story-inner" style="${s.color?`background:${s.color};color:#fff;`:''}">
+          ${s.yours ? '➕' : s.name[0]}
+        </div>
+      </div>
+      <div class="story-label">${s.name}</div>
+    </div>`).join('');
+}
+
+// ═══════════ TRENDING & SUGGESTED ═══════════
+function renderTrending() {
+  const el = document.getElementById('trending-list');
+  const cats = [...new Set(articles.map(a=>a.category||'General'))];
+  const counts = cats.map(c => ({ cat:c, count: articles.filter(a=>(a.category||'General')===c).reduce((s,a)=>s+a.likes,0) }))
+    .sort((a,b) => b.count - a.count).slice(0,5);
+  el.innerHTML = counts.map((c,i) => {
+    const top = articles.filter(a=>(a.category||'General')===c.cat).sort((x,y)=>y.likes-x.likes)[0];
+    return `<div class="trend-item" onclick="filterCat('${c.cat}')">
+      <div class="trend-num">${i+1}</div>
+      <div class="trend-info">
+        <div class="trend-cat">${c.cat}</div>
+        <div class="trend-name">${top?.title||c.cat}</div>
+        <div class="trend-count">${c.count} likes</div>
+      </div>
+      <div class="trend-arrow">›</div>
+    </div>`;
+  }).join('') || '<div style="padding:.5rem .7rem;font-size:.85rem;color:var(--grey-4)">No trends yet</div>';
+}
+
+function renderSuggested() {
+  const el = document.getElementById('sugg-list');
+  el.innerHTML = peopleData.map(p => `
+    <div class="sugg-user">
+      <div class="su-av" style="background:${p.color}">${p.initial}</div>
+      <div class="su-inf">
+        <div class="su-name">${p.name}</div>
+        <div class="su-handle">@${p.handle}</div>
+        <div class="su-articles">${p.articles} articles</div>
+      </div>
+      <button class="follow-btn" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'Following':'Follow';if(this.classList.contains('on'))toast('Following ${p.name} ✓')">Follow</button>
+    </div>`).join('');
+}
+
+function renderCategories() {
+  const cats = [...new Set(articles.map(a=>a.category||'General'))];
+  const sb = document.getElementById('sb-cats');
+  if (!cats.length) { sb.innerHTML = ''; return; }
+  sb.innerHTML = `<div class="sb-cat-title">Categories</div>` +
+    cats.map(c => {
+      const cnt = articles.filter(a=>(a.category||'General')===c).length;
+      return `<div class="sb-cat" onclick="filterCat('${c}')">${c}<span class="sb-cat-count">${cnt}</span></div>`;
+    }).join('');
+}
+
+// ═══════════ EXPLORE ═══════════
+function renderExplore(cat) {
+  const cats = ['All', ...new Set(articles.map(a=>a.category||'General'))];
+  const catEl = document.getElementById('explore-cats');
+  catEl.innerHTML = cats.map(c => `<div class="cat-pill ${c===( cat||'All')?'active':''}" onclick="renderExplore('${c}')">${c}</div>`).join('');
+  const list = cat && cat !== 'All' ? articles.filter(a=>(a.category||'General')===cat) : articles;
+  const grid = document.getElementById('explore-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔭</div><div class="empty-title">No articles yet</div><div class="empty-sub">Be the first to write!</div><button class="empty-cta" onclick="openPub()">Write Now</button></div>`;
+    return;
+  }
+  grid.innerHTML = [...list].reverse().map(a => gridCardHTML(a)).join('');
+}
+
+function gridCardHTML(a) {
+  const color = PALETTE[a.author.charCodeAt(0) % PALETTE.length];
+  return `<div class="grid-art-card" onclick="openArt('${a.id}')">
+    ${a.image
+      ? `<img class="grid-art-img" src="${a.image}" alt="${a.title}" loading="lazy"/>`
+      : `<div class="grid-art-img-placeholder" style="background:${color};color:#fff">${a.avatar||'📰'}</div>`}
+    <div class="grid-art-body">
+      <div class="grid-art-cat">${a.category||'General'}</div>
+      <div class="grid-art-title">${a.title}</div>
+      <div class="grid-art-stats">
+        <span>❤️ ${a.likes}</span>
+        <span>💬 ${a.comments.length}</span>
+        <span>⏱ ${Math.max(1,Math.round(a.content.split(' ').length/200))} min</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterCat(cat) {
+  showSec('explore');
+  renderExplore(cat);
+}
+
+// ═══════════ NOTIFICATIONS ═══════════
+function renderNotifs(type) {
+  const el = document.getElementById('notif-list');
+  document.getElementById('nb').style.display = 'none';
+  document.getElementById('snav-nb').style.display = 'none';
+  const list = type && type !== 'all'
+    ? notifData.filter(n => (type==='likes' && n.type==='❤️') || (type==='mentions' && n.type==='💬'))
+    : notifData;
+  el.innerHTML = list.map(n => `
+    <div class="notif-item ${n.unread?'unread':''}">
+      <div class="notif-av" style="background:${PALETTE[n.av.charCodeAt(0)%PALETTE.length]}">
+        ${n.av}
+        <div class="notif-type-badge" style="background:${n.typeBg}">${n.type}</div>
+      </div>
+      <div class="notif-content">
+        <div class="notif-text">${n.text}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      ${n.unread ? '<div class="notif-unread-dot"></div>' : ''}
+    </div>`).join('');
+}
+function notifTab(type, el) {
+  document.querySelectorAll('.notif-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderNotifs(type);
+}
+
+// ═══════════ ARTICLE ACTIONS ═══════════
+function likeArt(id) {
+  const a = articles.find(x=>x.id===id);
+  if (!a) return;
+  a.liked = !a.liked;
+  a.likes += a.liked ? 1 : -1;
+  saveLocal();
+  renderFeed();
+  if (a.liked) toast('❤️ Liked!');
+}
+function saveArt(id) {
+  const a = articles.find(x=>x.id===id);
+  if (!a) return;
+  a.saved = !a.saved;
+  saveLocal();
+  renderFeed();
+  renderBookmarks();
+  toast(a.saved ? '🔖 Saved to bookmarks!' : 'Removed from bookmarks');
+}
+function delArt(id) {
+  if (!confirm('Delete this article permanently?')) return;
+  articles = articles.filter(a=>a.id!==id);
+  saveLocal();
+  renderFeed(); renderExplore(); renderTrending(); renderCategories(); syncProfile();
+  closeAllMenus();
+  toast('Article deleted');
+}
+function saveLocal() {
+  localStorage.setItem('am_articles', JSON.stringify(articles));
+}
+
+// ═══════════ ARTICLE DETAIL ═══════════
+function openArt(id) {
+  currentArtId = id;
+  const a = articles.find(x=>x.id===id);
+  if (!a) return;
+  const color = PALETTE[a.author.charCodeAt(0) % PALETTE.length];
+  const bodyParas = a.content.split('\n\n').map(p => p.trim()).filter(Boolean).map(p => `<p>${p}</p>`).join('');
+  document.getElementById('art-body').innerHTML = `
+    ${a.image ? `<img class="art-cover" src="${a.image}" alt="${a.title}"/>` : ''}
+    <div class="art-detail-cat">📂 ${a.category||'General'}</div>
+    <div class="art-detail-title">${a.title}</div>
+    <div class="art-detail-meta">
+      <div class="art-author-row">
+        <div class="art-av" style="background:${color}">${a.avatar||a.author[0]}</div>
+        <div>
+          <div class="art-author-name">${a.author}</div>
+          <div class="art-author-time">${a.time} · ${Math.max(1,Math.round(a.content.split(' ').length/200))} min read</div>
+        </div>
+      </div>
+      <div class="art-actions-row">
+        <button class="art-act ${a.liked?'liked':''}" onclick="likeArt('${id}');openArt('${id}')">
+          ${a.liked?'❤️':'🤍'} ${a.likes}
+        </button>
+        <button class="art-act" onclick="saveArt('${id}');openArt('${id}')">
+          ${a.saved?'🔖':'🏷️'} ${a.saved?'Saved':'Save'}
+        </button>
+        <button class="art-act" onclick="openShare('${id}')">↗️ Share</button>
+      </div>
+    </div>
+    ${a.tags?.length ? `<div class="art-tags">${a.tags.map(t=>`<div class="c-tag">#${t}</div>`).join('')}</div>` : ''}
+    <div class="art-body">${bodyParas}</div>
+    <div class="cmt-section">
+      <div class="cmt-title">💬 ${a.comments.length} Comment${a.comments.length!==1?'s':''}</div>
+      <div class="cmt-input-row">
+        <div class="cmt-av">${me?.name[0]||'U'}</div>
+        <div class="cmt-inp-wrap">
+          <input class="cmt-inp" id="cmt-inp-${id}" placeholder="Share your thoughts…" onkeydown="if(event.key==='Enter')addCmt('${id}')"/>
+          <button class="cmt-send" onclick="addCmt('${id}')">↑</button>
+        </div>
+      </div>
+      <div id="cmt-list-${id}">
+        ${a.comments.map(c=>cmtHTML(c)).join('')}
+      </div>
+    </div>`;
+  document.getElementById('art-overlay').classList.add('open');
+}
+function cmtHTML(c) {
+  const col = PALETTE[c.author.charCodeAt(0)%PALETTE.length];
+  return `<div class="cmt-item">
+    <div class="cmt-av" style="background:${col}">${c.avatar||c.author[0]}</div>
+    <div class="cmt-body">
+      <div class="cmt-name">${c.author}</div>
+      <div class="cmt-text">${c.text}</div>
+      <div class="cmt-foot">
+        <span class="cmt-time">${c.time}</span>
+        <span class="cmt-like-btn" onclick="this.textContent=this.textContent.includes('❤️')?'Like':'❤️ 1 Like'">Like</span>
+      </div>
+    </div>
+  </div>`;
+}
+function addCmt(id) {
+  const inp = document.getElementById(`cmt-inp-${id}`);
+  const text = inp.value.trim();
+  if (!text) return;
+  const a = articles.find(x=>x.id===id);
+  if (!a) return;
+  const c = {id:'c'+Date.now(), author:me.name, avatar:me.name[0], text, time:'Just now'};
+  a.comments.push(c);
+  saveLocal();
+  inp.value = '';
+  document.getElementById(`cmt-list-${id}`).insertAdjacentHTML('beforeend', cmtHTML(c));
+  const titleEl = document.querySelector(`#art-overlay .cmt-title`);
+  if (titleEl) titleEl.textContent = `💬 ${a.comments.length} Comment${a.comments.length!==1?'s':''}`;
+  renderFeed();
+  toast('Comment posted 💬');
+}
+function closeArt() { document.getElementById('art-overlay').classList.remove('open'); }
+
+// ═══════════ PUBLISH ═══════════
+function openPub() {
+  document.getElementById('pub-overlay').classList.add('open');
+  document.getElementById('pub-body-inp').addEventListener('input', function() {
+    const words = this.value.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('pub-char-count').textContent = words + ' word' + (words!==1?'s':'');
+  });
+}
+function closePub() {
+  document.getElementById('pub-overlay').classList.remove('open');
+  ['pub-title-inp','pub-body-inp','pub-cat','pub-tags'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('img-prev').style.display = 'none';
+  document.getElementById('img-drop-area').style.display = 'block';
+  document.getElementById('pub-char-count').textContent = '0 words';
+  uploadedImg = null;
+}
+function handleImg(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    uploadedImg = ev.target.result;
+    document.getElementById('img-prev').src = uploadedImg;
+    document.getElementById('img-prev').style.display = 'block';
+    document.getElementById('img-drop-area').style.display = 'none';
+  };
+  r.readAsDataURL(f);
+}
+function doPublish() {
+  const title = document.getElementById('pub-title-inp').value.trim();
+  const content = document.getElementById('pub-body-inp').value.trim();
+  const cat = document.getElementById('pub-cat').value.trim() || 'General';
+  const tagsRaw = document.getElementById('pub-tags').value.trim();
+  const tags = tagsRaw ? tagsRaw.split(',').map(t=>t.trim()).filter(Boolean) : [];
+  if (!title) { toast('Please add a title! ✍️'); return; }
+  if (!content || content.split(' ').length < 5) { toast('Please write more content!'); return; }
+  const art = {
+    id: 'a' + Date.now(),
+    title, content,
+    excerpt: content.substring(0, 220) + (content.length > 220 ? '…' : ''),
+    author: me.name, authorEmail: me.email,
+    avatar: me.name[0].toUpperCase(),
+    category: cat, tags, image: uploadedImg,
+    time: 'Just now', likes: 0, liked: false, saved: false, comments: []
+  };
+  articles.push(art);
+  saveLocal();
+  closePub();
+  showSec('home');
+  renderFeed(); renderExplore(); renderTrending(); renderCategories(); syncProfile();
+  toast('🎉 Article published!');
+}
+function autoH(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}// ═══════════ BOOKMARKS ═══════════
+function renderBookmarks() {
+  const feed = document.getElementById('bookmarks-feed');
+  const saved = articles.filter(a=>a.saved).reverse();
+  document.getElementById('bm-count').textContent = saved.length + ' saved';
+  if (!saved.length) {
+    feed.innerHTML = `<div class="empty"><div class="empty-icon">🔖</div><div class="empty-title">Nothing saved yet</div><div class="empty-sub">Bookmark articles you want to read later</div><button class="empty-cta" onclick="showSec('explore')">Browse Articles</button></div>`;
+    return;
+  }
+  feed.innerHTML = saved.map((a,i)=>cardHTML(a,i)).join('');
+}
+
+// ═══════════ PROFILE ═══════════
+function syncProfile() {
+  if (!me) return;
+  const init = me.name[0].toUpperCase();
+  document.getElementById('prof-av-init').textContent = init;
+  document.getElementById('prof-av-lg').querySelector('span') && (document.getElementById('prof-av-init').textContent = init);
+  document.getElementById('prof-name').textContent = me.name;
+  document.getElementById('prof-handle').textContent = '@' + (me.handle||'user');
+  document.getElementById('prof-bio').textContent = me.bio || 'No bio yet. Click Edit Profile to add one.';
+  const myArts = articles.filter(a=>a.authorEmail===me.email);
+  document.getElementById('ps-articles').textContent = myArts.length;
+  document.getElementById('ps-likes').textContent = myArts.reduce((s,a)=>s+a.likes,0);
+  renderProfGrid('articles');
+}
+function profTab(type, el) {
+  document.querySelectorAll('.p-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderProfGrid(type);
+}
+function renderProfGrid(type) {
+  const grid = document.getElementById('prof-grid');
+  let list = [];
+  if (type === 'articles') list = articles.filter(a=>a.authorEmail===me.email).reverse();
+  else if (type === 'liked') list = articles.filter(a=>a.liked).reverse();
+  else list = articles.filter(a=>a.saved).reverse();
+  if (!list.length) {
+    const msgs = {articles:'No articles published yet. Start writing!', liked:'No liked articles yet.', saved:'No saved articles yet.'};
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">${type==='articles'?'✏️':type==='liked'?'❤️':'🔖'}</div><div class="empty-title">${msgs[type]}</div>${type==='articles'?`<button class="empty-cta" onclick="openPub()">Write First Article</button>`:''}</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(a => gridCardHTML(a)).join('');
+}
+function editProfile() {
+  const name = prompt('Your name:', me.name);
+  if (!name?.trim()) return;
+  const bio = prompt('Your bio:', me.bio||'');
+  const handle = prompt('Username (no @):', me.handle||'user');
+  me.name = name.trim(); me.bio = bio||''; me.handle = (handle||'user').replace('@','');
+  localStorage.setItem('am_user', JSON.stringify(me));
+  const users = JSON.parse(localStorage.getItem('am_users')||'[]');
+  const idx = users.findIndex(u=>u.email===me.email);
+  if (idx>=0) { users[idx]={...users[idx],...me}; localStorage.setItem('am_users', JSON.stringify(users)); }
+  document.getElementById('nav-av-init').textContent = me.name[0].toUpperCase();
+  document.getElementById('umc-av').textContent = me.name[0].toUpperCase();
+  document.getElementById('umc-name').textContent = me.name;
+  document.getElementById('umc-handle').textContent = '@' + me.handle;
+  document.getElementById('dd-name').textContent = me.name;
+  document.getElementById('dd-handle').textContent = '@' + me.handle;
+  document.getElementById('pub-av').textContent = me.name[0].toUpperCase();
+  syncProfile();
+  toast('Profile updated ✓');
+}
+
+// ═══════════ SHARE ═══════════
+function openShare(id) {
+  currentArtId = id;
+  document.getElementById('share-url-inp').value = `https://afzan.media/article/${id||'profile'}`;
+  document.getElementById('share-sheet').classList.add('open');
+  closeAllMenus();
+}
+function closeShare() { document.getElementById('share-sheet').classList.remove('open'); }
+function ssCk(e) { if (e.target===document.getElementById('share-sheet')) closeShare(); }
+function shareVia(platform) {
+  const url = `https://afzan.media/article/${currentArtId}`;
+  const a = articles.find(x=>x.id===currentArtId);
+  const title = encodeURIComponent(a?.title||'Check this article on Afzan Media');
+  if (platform==='copy') { navigator.clipboard?.writeText(url).catch(()=>{}); toast('Link copied! 🔗'); }
+  else if (platform==='whatsapp') window.open(`https://wa.me/?text=${title}%20${encodeURIComponent(url)}`);
+  else if (platform==='twitter') window.open(`https://twitter.com/intent/tweet?text=${title}&url=${encodeURIComponent(url)}`);
+  else if (platform==='facebook') window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
+  closeShare();
+}
+
+// ═══════════ NAV ═══════════
+function showSec(name) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`sec-${name}`).classList.add('active');
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  const sl = document.getElementById(`snav-${name}`);
+  if (sl) sl.classList.add('active');
+  closeAllMenus();
+  if (name==='bookmarks') renderBookmarks();
+  if (name==='notifications') renderNotifs();
+  if (name==='profile') syncProfile();
+  if (name==='explore') renderExplore();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setFilter(f, el) {
+  feedFilter = f;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderFeed();
+}
+function doSearch(val) {
+  const v = val.toLowerCase().trim();
+  renderFeed(v||undefined);
+}
+function toggleDd() {
+  document.getElementById('nav-dd').classList.toggle('open');
+}
+function toggleCardMenu(id) {
+  closeAllMenus();
+  const el = document.getElementById(`cdrop-${id}`);
+  if (el) el.classList.add('open');
+}
+function closeAllMenus() {
+  document.querySelectorAll('.c-dropdown,.nav-dropdown').forEach(d=>d.classList.remove('open'));
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.c-more-btn') && !e.target.closest('.nav-avatar-btn') && !e.target.closest('#nav-av')) {
+    closeAllMenus();
+  }
+});
+function bnActive(el) {
+  document.querySelectorAll('.bn-it').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ═══════════ TOAST ═══════════
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
